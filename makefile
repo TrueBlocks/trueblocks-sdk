@@ -11,7 +11,7 @@ update:
 	@go get github.com/TrueBlocks/trueblocks-chifra/v6@latest
 
 goMaker:
-	@cd ../dev-tools/goMaker && yarn deploy && cd -
+	@cd ../dev-tools/goMaker && yarn deploy
 
 # The TypeScript package's version follows the repo's root VERSION file.
 generate:
