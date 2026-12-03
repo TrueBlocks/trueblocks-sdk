@@ -14,6 +14,7 @@ export type Transfer = {
   amountIn?: int256;
   amountOut?: int256;
   asset: address;
+  blobGasOut?: int256;
   blockNumber: blknum;
   decimals: uint64;
   gasOut?: int256;

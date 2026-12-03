@@ -18,6 +18,7 @@ export type Statement = {
   asset: address;
   begBal: int256;
   begBalDiff?: int256;
+  blobGasOut?: int256;
   blockNumber: blknum;
   correctAmountIn?: int256;
   correctAmountOut?: int256;

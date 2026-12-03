@@ -11,6 +11,8 @@
 import { address, blknum, gas, hash, Log, txnum, uint64 } from '.';
 
 export type Receipt = {
+  blobGasPrice?: gas;
+  blobGasUsed?: gas;
   blockHash?: hash;
   blockNumber: blknum;
   contractAddress?: address;

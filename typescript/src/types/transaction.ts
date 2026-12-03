@@ -27,6 +27,7 @@ export type Transaction = {
   hash: hash;
   input: bytes;
   isError: boolean;
+  maxFeePerBlobGas: gas;
   maxFeePerGas: gas;
   maxPriorityFeePerGas: gas;
   nonce: uint64;

@@ -13,9 +13,11 @@ import { address, blknum, datetime, gas, hash, timestamp, uint64, wei, Withdrawa
 export type LightBlock = {
   author: address;
   baseFeePerGas: gas;
+  blobGasUsed?: gas;
   blockNumber: blknum;
   date?: datetime;
   difficulty: uint64;
+  excessBlobGas?: gas;
   extraData: string;
   gasLimit: gas;
   gasUsed: gas;
