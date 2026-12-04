@@ -15,6 +15,7 @@ import (
 	"fmt"
 	"io"
 
+	"github.com/TrueBlocks/trueblocks-chifra/v6/pkg/base"
 	"github.com/TrueBlocks/trueblocks-chifra/v6/pkg/output"
 	"github.com/TrueBlocks/trueblocks-chifra/v6/pkg/types"
 	monitors "github.com/TrueBlocks/trueblocks-chifra/v6/sdk"
@@ -30,6 +31,9 @@ type monitorsOptionsInternal struct {
 	List      bool              `json:"list,omitempty"`
 	Count     bool              `json:"count,omitempty"`
 	Staged    bool              `json:"staged,omitempty"`
+	Truncate  base.Blknum       `json:"truncate,omitempty"`
+	All       bool              `json:"all,omitempty"`
+	DryRun    bool              `json:"dryRun,omitempty"`
 	RenderCtx *output.RenderCtx `json:"-"`
 	Globals
 }
@@ -117,6 +121,8 @@ func (opts *MonitorsOptions) toInternal() *monitorsOptionsInternal {
 		Undelete:  opts.Undelete,
 		Remove:    opts.Remove,
 		Staged:    opts.Staged,
+		All:       opts.All,
+		DryRun:    opts.DryRun,
 		RenderCtx: opts.RenderCtx,
 		Globals:   opts.Globals,
 	}

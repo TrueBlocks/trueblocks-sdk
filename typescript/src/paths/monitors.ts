@@ -9,7 +9,7 @@
  */
 
 import * as ApiCallers from '../lib/api_callers';
-import { address, Count, Message, Monitor, MonitorClean } from '../types';
+import { address, blknum, Count, Message, Monitor, MonitorClean } from '../types';
 
 export function getMonitors(
   parameters?: {
@@ -21,6 +21,9 @@ export function getMonitors(
     list?: boolean;
     count?: boolean;
     staged?: boolean;
+    truncate?: blknum;
+    all?: boolean;
+    dryRun?: boolean;
     fmt?: string;
     chain: string;
     noHeader?: boolean;
