@@ -137,13 +137,26 @@ func (s *IpfsService) WasRunning() bool {
 	return s.wasRunning
 }
 
-func readIPFSConfig() (string, error) {
+// ipfsRepoPath returns the IPFS repository folder the way the ipfs command finds
+// it: $IPFS_PATH when set, otherwise ~/.ipfs.
+func ipfsRepoPath() (string, error) {
+	if p := os.Getenv("IPFS_PATH"); p != "" {
+		return p, nil
+	}
 	homeDir, err := os.UserHomeDir()
 	if err != nil {
 		return "", fmt.Errorf("failed to get user home directory: %w", err)
 	}
+	return filepath.Join(homeDir, ".ipfs"), nil
+}
 
-	configPath := filepath.Join(homeDir, ".ipfs", "config")
+func readIPFSConfig() (string, error) {
+	repoPath, err := ipfsRepoPath()
+	if err != nil {
+		return "", err
+	}
+
+	configPath := filepath.Join(repoPath, "config")
 	configData, err := os.ReadFile(configPath)
 	if err != nil {
 		return "", fmt.Errorf("failed to read IPFS config file: %w", err)
