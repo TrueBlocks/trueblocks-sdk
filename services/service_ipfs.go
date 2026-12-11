@@ -23,15 +23,20 @@ type IpfsService struct {
 	wasRunning   bool
 	apiPort      string
 	apiMultiaddr string
+	repoPath     string
 	processDone  chan struct{}
 }
 
-func NewIpfsService(logger *slog.Logger) *IpfsService {
+// NewIpfsService creates the IPFS service. repoPath is the IPFS repository
+// folder; when empty, it is found as the ipfs command finds it ($IPFS_PATH,
+// then ~/.ipfs).
+func NewIpfsService(logger *slog.Logger, repoPath string) *IpfsService {
 	ctx, cancel := context.WithCancel(context.Background())
 	return &IpfsService{
 		logger:      initializeLogger(logger),
 		ctx:         ctx,
 		cancel:      cancel,
+		repoPath:    repoPath,
 		processDone: make(chan struct{}),
 	}
 }
@@ -42,7 +47,14 @@ func (s *IpfsService) Name() string {
 
 func (s *IpfsService) Initialize() error {
 	s.logger.Info("Initializing IPFS service...")
-	apiMultiaddr, err := readIPFSConfig()
+	repoPath, err := ipfsRepoPath(s.repoPath)
+	if err != nil {
+		s.logger.Error("Failed to find IPFS repository", "error", err)
+		return err
+	}
+	s.repoPath = repoPath
+
+	apiMultiaddr, err := readIPFSConfig(repoPath)
 	if err != nil {
 		s.logger.Error("Failed to read IPFS config", "error", err)
 		return err
@@ -77,7 +89,7 @@ func (s *IpfsService) Process(ready chan bool) error {
 	cmd := exec.CommandContext(s.ctx, "ipfs", "daemon")
 	cmd.Stdout = io.Discard
 	cmd.Stderr = io.Discard
-	cmd.Env = os.Environ()
+	cmd.Env = append(os.Environ(), "IPFS_PATH="+s.repoPath)
 
 	if err := cmd.Start(); err != nil {
 		s.cancel()
@@ -137,9 +149,12 @@ func (s *IpfsService) WasRunning() bool {
 	return s.wasRunning
 }
 
-// ipfsRepoPath returns the IPFS repository folder the way the ipfs command finds
-// it: $IPFS_PATH when set, otherwise ~/.ipfs.
-func ipfsRepoPath() (string, error) {
+// ipfsRepoPath returns the IPFS repository folder: configured when given,
+// otherwise as the ipfs command finds it ($IPFS_PATH, then ~/.ipfs).
+func ipfsRepoPath(configured string) (string, error) {
+	if configured != "" {
+		return configured, nil
+	}
 	if p := os.Getenv("IPFS_PATH"); p != "" {
 		return p, nil
 	}
@@ -150,12 +165,7 @@ func ipfsRepoPath() (string, error) {
 	return filepath.Join(homeDir, ".ipfs"), nil
 }
 
-func readIPFSConfig() (string, error) {
-	repoPath, err := ipfsRepoPath()
-	if err != nil {
-		return "", err
-	}
-
+func readIPFSConfig(repoPath string) (string, error) {
 	configPath := filepath.Join(repoPath, "config")
 	configData, err := os.ReadFile(configPath)
 	if err != nil {
