@@ -21,6 +21,7 @@ type ScrapeService struct {
 	configTargets []string
 	sleep         int
 	blockCnt      int
+	chainBlockCnt map[string]int
 	ctx           context.Context
 	cancel        context.CancelFunc
 }
@@ -33,9 +34,24 @@ func NewScrapeService(logger *slog.Logger, initMode string, configTargets []stri
 		configTargets: configTargets,
 		sleep:         sleep,
 		blockCnt:      blockCnt,
+		chainBlockCnt: map[string]int{},
 		ctx:           ctx,
 		cancel:        cancel,
 	}
+}
+
+// SetChainBlockCnt makes the scraper scrape blockCnt blocks per round on chain,
+// in place of the service-wide count.
+func (s *ScrapeService) SetChainBlockCnt(chain string, blockCnt int) {
+	s.chainBlockCnt[chain] = blockCnt
+}
+
+// blockCntFor returns the number of blocks to scrape per round on chain.
+func (s *ScrapeService) blockCntFor(chain string) int {
+	if cnt, ok := s.chainBlockCnt[chain]; ok {
+		return cnt
+	}
+	return s.blockCnt
 }
 
 func (s *ScrapeService) Name() string {
@@ -168,7 +184,7 @@ func (s *ScrapeService) initOneChain(chain string) (*scraperReport, error) {
 	}
 
 	// Generate a scraper report using the metadata
-	report := reportScrapeRun(meta, chain, s.blockCnt)
+	report := reportScrapeRun(meta, chain, s.blockCntFor(chain))
 	logger.Info("Initialization completed", "report", report)
 
 	return report, nil
@@ -188,7 +204,7 @@ func (s *ScrapeService) scrapeOneChain(chain string) (*scraperReport, error) {
 	}
 
 	opts := sdk.ScrapeOptions{
-		BlockCnt: uint64(s.blockCnt),
+		BlockCnt: uint64(s.blockCntFor(chain)),
 		Globals: sdk.Globals{
 			Chain: chain,
 		},
@@ -200,7 +216,7 @@ func (s *ScrapeService) scrapeOneChain(chain string) (*scraperReport, error) {
 		if len(msg) > 0 {
 			s.logger.Info(msg[0].String())
 		}
-		return reportScrapeRun(meta, chain, s.blockCnt), nil
+		return reportScrapeRun(meta, chain, s.blockCntFor(chain)), nil
 	}
 }
 
