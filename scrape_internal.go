@@ -26,6 +26,7 @@ type scrapeOptionsInternal struct {
 	BlockCnt  uint64            `json:"blockCnt,omitempty"`
 	Sleep     float64           `json:"sleep,omitempty"`
 	Publisher base.Address      `json:"publisher,omitempty"`
+	Rescrape  []string          `json:"rescrape,omitempty"`
 	Touch     base.Blknum       `json:"touch,omitempty"`
 	RunCount  uint64            `json:"runCount,omitempty"`
 	DryRun    bool              `json:"dryRun,omitempty"`

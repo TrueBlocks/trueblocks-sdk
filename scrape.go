@@ -32,6 +32,13 @@ func (opts ScrapeOptions) String() string {
 	return string(bytes)
 }
 
+// ScrapeRescrape implements the chifra scrape --rescrape command.
+func (opts *ScrapeOptions) ScrapeRescrape(val []string) ([]types.Message, *types.MetaData, error) {
+	in := opts.toInternal()
+	in.Rescrape = val
+	return queryScrape(in)
+}
+
 // ScrapeTouch implements the chifra scrape --touch command.
 func (opts *ScrapeOptions) ScrapeTouch(val base.Blknum) ([]types.Message, *types.MetaData, error) {
 	in := opts.toInternal()
