@@ -16,6 +16,6 @@ goMaker:
 # The TypeScript package's version follows the repo's root VERSION file.
 generate:
 	@make goMaker
-	@goMaker
+	@../bin/goMaker
 	@cd typescript && npm pkg set version=$$(cat ../../VERSION)
 
