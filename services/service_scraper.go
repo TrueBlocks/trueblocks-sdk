@@ -5,6 +5,7 @@ import (
 	"io"
 	"log/slog"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 
@@ -213,6 +214,7 @@ func (s *ScrapeService) scrapeOneChain(chain string) (*scraperReport, error) {
 	defer func() {
 		logger.SetLoggerWriter(io.Discard)
 		_ = os.Setenv("TB_SCRAPE_HEADLESS", "")
+		_ = os.Setenv("TB_SCRAPE_STOP_AT", "")
 	}()
 	logger.SetLoggerWriter(os.Stderr)
 	_ = os.Setenv("TB_SCRAPE_HEADLESS", "true")
@@ -237,6 +239,8 @@ func (s *ScrapeService) scrapeOneChain(chain string) (*scraperReport, error) {
 			return nil, nil
 		}
 		blockCnt = cnt
+		// chifra's progress message counts toward this block, not the chain's head
+		_ = os.Setenv("TB_SCRAPE_STOP_AT", strconv.FormatUint(stop, 10))
 	}
 
 	opts := sdk.ScrapeOptions{
