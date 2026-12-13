@@ -24,6 +24,7 @@ export function getChunks(
     lastBlock?: blknum;
     maxAddrs?: uint64;
     deep?: boolean;
+    sample?: float64;
     rewrite?: boolean;
     count?: boolean;
     metadata?: boolean;

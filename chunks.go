@@ -32,6 +32,7 @@ type ChunksOptions struct {
 	LastBlock  base.Blknum       `json:"lastBlock,omitempty"`
 	MaxAddrs   uint64            `json:"maxAddrs,omitempty"`
 	Deep       bool              `json:"deep,omitempty"`
+	Sample     float64           `json:"sample,omitempty"`
 	Rewrite    bool              `json:"rewrite,omitempty"`
 	Unpin      bool              `json:"unpin,omitempty"`
 	DryRun     bool              `json:"dryRun,omitempty"`

@@ -21,6 +21,7 @@ chunksOpts = {
     "lastBlock": {"hotkey": "-L", "type": "flag"},
     "maxAddrs": {"hotkey": "-m", "type": "flag"},
     "deep": {"hotkey": "-D", "type": "switch"},
+    "sample": {"hotkey": "", "type": "flag"},
     "rewrite": {"hotkey": "-e", "type": "switch"},
     "count": {"hotkey": "-U", "type": "switch"},
     "metadata": {"hotkey": "-M", "type": "switch"},

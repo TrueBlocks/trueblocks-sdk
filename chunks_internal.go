@@ -38,6 +38,7 @@ type chunksOptionsInternal struct {
 	LastBlock  base.Blknum       `json:"lastBlock,omitempty"`
 	MaxAddrs   uint64            `json:"maxAddrs,omitempty"`
 	Deep       bool              `json:"deep,omitempty"`
+	Sample     float64           `json:"sample,omitempty"`
 	Rewrite    bool              `json:"rewrite,omitempty"`
 	List       bool              `json:"list,omitempty"`
 	Unpin      bool              `json:"unpin,omitempty"`
@@ -154,6 +155,7 @@ func (opts *ChunksOptions) toInternal() *chunksOptionsInternal {
 		LastBlock:  opts.LastBlock,
 		MaxAddrs:   opts.MaxAddrs,
 		Deep:       opts.Deep,
+		Sample:     opts.Sample,
 		Rewrite:    opts.Rewrite,
 		Unpin:      opts.Unpin,
 		DryRun:     opts.DryRun,
