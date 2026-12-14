@@ -144,10 +144,10 @@ func (opts *StatusOptions) StatusUnripe() ([]types.Status, *types.MetaData, erro
 	return queryStatus[types.Status](in)
 }
 
-// StatusMaps implements the chifra status maps command.
-func (opts *StatusOptions) StatusMaps() ([]types.Status, *types.MetaData, error) {
+// StatusReverse implements the chifra status reverse command.
+func (opts *StatusOptions) StatusReverse() ([]types.Status, *types.MetaData, error) {
 	in := opts.toInternal()
-	in.Modes = SMMaps
+	in.Modes = SMReverse
 	return queryStatus[types.Status](in)
 }
 
@@ -213,9 +213,9 @@ const (
 	SMSlurps
 	SMStaging
 	SMUnripe
-	SMMaps
+	SMReverse
 	SMSome = SMIndex | SMBlooms | SMBlocks | SMTransactions
-	SMAll  = SMIndex | SMBlooms | SMBlocks | SMTransactions | SMTraces | SMLogs | SMStatements | SMResults | SMState | SMTokens | SMMonitors | SMNames | SMAbis | SMSlurps | SMStaging | SMUnripe | SMMaps
+	SMAll  = SMIndex | SMBlooms | SMBlocks | SMTransactions | SMTraces | SMLogs | SMStatements | SMResults | SMState | SMTokens | SMMonitors | SMNames | SMAbis | SMSlurps | SMStaging | SMUnripe | SMReverse
 )
 
 func (v StatusModes) String() string {
@@ -245,11 +245,11 @@ func (v StatusModes) String() string {
 		SMSlurps:       "slurps",
 		SMStaging:      "staging",
 		SMUnripe:       "unripe",
-		SMMaps:         "maps",
+		SMReverse:      "reverse",
 	}
 
 	var ret []string
-	for _, val := range []StatusModes{SMIndex, SMBlooms, SMBlocks, SMTransactions, SMTraces, SMLogs, SMStatements, SMResults, SMState, SMTokens, SMMonitors, SMNames, SMAbis, SMSlurps, SMStaging, SMUnripe, SMMaps} {
+	for _, val := range []StatusModes{SMIndex, SMBlooms, SMBlocks, SMTransactions, SMTraces, SMLogs, SMStatements, SMResults, SMState, SMTokens, SMMonitors, SMNames, SMAbis, SMSlurps, SMStaging, SMUnripe, SMReverse} {
 		if v&val != 0 {
 			ret = append(ret, m[val])
 		}
@@ -304,8 +304,8 @@ func enumFromStatusModes(values []string) (StatusModes, error) {
 			result |= SMStaging
 		case "unripe":
 			result |= SMUnripe
-		case "maps":
-			result |= SMMaps
+		case "reverse":
+			result |= SMReverse
 		default:
 			return NoSM, fmt.Errorf("unknown modes: %s", val)
 		}
