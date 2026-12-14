@@ -33,6 +33,7 @@ type exportOptionsInternal struct {
 	Approvals   bool              `json:"approvals,omitempty"`
 	Traces      bool              `json:"traces,omitempty"`
 	Neighbors   bool              `json:"neighbors,omitempty"`
+	Summary     bool              `json:"summary,omitempty"`
 	Statements  bool              `json:"statements,omitempty"`
 	Transfers   bool              `json:"transfers,omitempty"`
 	Assets      bool              `json:"assets,omitempty"`
@@ -122,7 +123,7 @@ type exportGeneric interface {
 		types.Receipt |
 		types.Log |
 		types.Trace |
-		types.Message |
+		types.NeighborCount |
 		types.Statement |
 		types.Transfer |
 		types.Name |

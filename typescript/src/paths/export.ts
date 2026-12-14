@@ -9,7 +9,7 @@
  */
 
 import * as ApiCallers from '../lib/api_callers';
-import { address, Appearance, blknum, Count, fourbyte, Log, Message, Name, Receipt, Statement, Token, topic, Trace, Transaction, Transfer, uint64, Withdrawal } from '../types';
+import { address, Appearance, blknum, Count, fourbyte, Log, Name, NeighborCount, Receipt, Statement, Token, topic, Trace, Transaction, Transfer, uint64, Withdrawal } from '../types';
 
 export function getExport(
   parameters?: {
@@ -22,6 +22,7 @@ export function getExport(
     approvals?: boolean;
     traces?: boolean;
     neighbors?: boolean;
+    summary?: boolean;
     statements?: boolean;
     transfers?: boolean;
     assets?: boolean;
@@ -55,7 +56,7 @@ export function getExport(
   },
   options?: RequestInit,
 ) {
-  return ApiCallers.fetch<Appearance[] | Count[] | Log[] | Message[] | Name[] | Receipt[] | Statement[] | Token[] | Trace[] | Transaction[] | Transfer[] | Withdrawal[]>(
+  return ApiCallers.fetch<Appearance[] | Count[] | Log[] | Name[] | NeighborCount[] | Receipt[] | Statement[] | Token[] | Trace[] | Transaction[] | Transfer[] | Withdrawal[]>(
     { endpoint: '/export', method: 'get', parameters, options },
   );
 }

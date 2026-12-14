@@ -18,6 +18,7 @@ exportOpts = {
     "approvals": {"hotkey": "-O", "type": "switch"},
     "traces": {"hotkey": "-t", "type": "switch"},
     "neighbors": {"hotkey": "-n", "type": "switch"},
+    "summary": {"hotkey": "", "type": "switch"},
     "statements": {"hotkey": "-A", "type": "switch"},
     "transfers": {"hotkey": "-X", "type": "switch"},
     "assets": {"hotkey": "-s", "type": "switch"},
