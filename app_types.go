@@ -39,6 +39,7 @@ type Monitor = types.Monitor
 type MonitorClean = types.MonitorClean
 type Name = types.Name
 type NamedBlock = types.NamedBlock
+type Neighbor = types.Neighbor
 type NeighborCount = types.NeighborCount
 type Parameter = types.Parameter
 type RangeDates = types.RangeDates

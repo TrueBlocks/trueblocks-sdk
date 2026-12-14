@@ -94,10 +94,10 @@ func (opts *ExportOptions) ExportTraces() ([]types.Trace, *types.MetaData, error
 }
 
 // ExportNeighbors implements the chifra export --neighbors command.
-func (opts *ExportOptions) ExportNeighbors() ([]types.Appearance, *types.MetaData, error) {
+func (opts *ExportOptions) ExportNeighbors() ([]types.Neighbor, *types.MetaData, error) {
 	in := opts.toInternal()
 	in.Neighbors = true
-	return queryExport[types.Appearance](in)
+	return queryExport[types.Neighbor](in)
 }
 
 // ExportSummary implements the chifra export --summary command.

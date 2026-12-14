@@ -123,6 +123,7 @@ type exportGeneric interface {
 		types.Receipt |
 		types.Log |
 		types.Trace |
+		types.Neighbor |
 		types.NeighborCount |
 		types.Statement |
 		types.Transfer |
