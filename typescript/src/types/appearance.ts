@@ -14,6 +14,7 @@ export type Appearance = {
   address: address;
   blockNumber: uint64;
   date?: datetime;
+  neighborOf?: address;
   reason?: string;
   timestamp: timestamp;
   traceIndex?: uint64;

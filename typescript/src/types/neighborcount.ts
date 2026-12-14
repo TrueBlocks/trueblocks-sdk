@@ -13,5 +13,6 @@ import { address, uint64 } from '.';
 export type NeighborCount = {
   address: address;
   count: uint64;
+  neighborOf?: address;
   role: string;
 };
