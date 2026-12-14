@@ -21,6 +21,7 @@ type TracesOptions struct {
 	TransactionIds []string          `json:"transactions,omitempty"`
 	Articulate     bool              `json:"articulate,omitempty"`
 	Filter         string            `json:"filter,omitempty"`
+	MaxTraces      uint64            `json:"maxTraces,omitempty"`
 	RenderCtx      *output.RenderCtx `json:"-"`
 	Globals
 }
