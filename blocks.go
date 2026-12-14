@@ -27,6 +27,7 @@ type BlocksOptions struct {
 	Articulate  bool              `json:"articulate,omitempty"`
 	CacheTxs    bool              `json:"cacheTxs,omitempty"`
 	CacheTraces bool              `json:"cacheTraces,omitempty"`
+	MaxTraces   uint64            `json:"maxTraces,omitempty"`
 	RenderCtx   *output.RenderCtx `json:"-"`
 	Globals
 }
