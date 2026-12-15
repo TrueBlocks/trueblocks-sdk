@@ -46,7 +46,6 @@ export function getExport(
     noZero?: boolean;
     firstBlock?: blknum;
     lastBlock?: blknum;
-    accounting?: boolean;
     fmt?: string;
     chain: string;
     noHeader?: boolean;
