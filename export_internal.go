@@ -14,7 +14,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"strings"
 
 	"github.com/TrueBlocks/trueblocks-chifra/v6/pkg/base"
 	"github.com/TrueBlocks/trueblocks-chifra/v6/pkg/output"
@@ -50,7 +49,6 @@ type exportOptionsInternal struct {
 	Nfts        bool              `json:"nfts,omitempty"`
 	Reverted    bool              `json:"reverted,omitempty"`
 	Asset       []string          `json:"asset,omitempty"`
-	Flow        ExportFlow        `json:"flow,omitempty"`
 	Factory     bool              `json:"factory,omitempty"`
 	Unripe      bool              `json:"unripe,omitempty"`
 	Reversed    bool              `json:"reversed,omitempty"`
@@ -86,21 +84,12 @@ func exportParseFunc(target any, key, value string) (bool, error) {
 	_ = key
 	_ = value
 	var found bool
-	opts, ok := target.(*exportOptionsInternal)
+	_, ok := target.(*exportOptionsInternal)
 	if !ok {
 		return false, fmt.Errorf("parseFunc(export): target is not of correct type")
 	}
 
-	if key == "flow" {
-		var err error
-		values := strings.Split(value, ",")
-		if opts.Flow, err = enumFromExportFlow(values); err != nil {
-			return false, err
-		} else {
-			found = true
-		}
-	}
-
+	// No enums
 	// EXISTING_CODE
 	// EXISTING_CODE
 
@@ -173,7 +162,6 @@ func (opts *ExportOptions) toInternal() *exportOptionsInternal {
 		Nfts:        opts.Nfts,
 		Reverted:    opts.Reverted,
 		Asset:       opts.Asset,
-		Flow:        opts.Flow,
 		Factory:     opts.Factory,
 		Unripe:      opts.Unripe,
 		Reversed:    opts.Reversed,

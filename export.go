@@ -11,8 +11,6 @@ package sdk
 import (
 	// EXISTING_CODE
 	"encoding/json"
-	"fmt"
-	"strings"
 
 	"github.com/TrueBlocks/trueblocks-chifra/v6/pkg/base"
 	"github.com/TrueBlocks/trueblocks-chifra/v6/pkg/output"
@@ -34,7 +32,6 @@ type ExportOptions struct {
 	Nfts        bool              `json:"nfts,omitempty"`
 	Reverted    bool              `json:"reverted,omitempty"`
 	Asset       []string          `json:"asset,omitempty"`
-	Flow        ExportFlow        `json:"flow,omitempty"`
 	Factory     bool              `json:"factory,omitempty"`
 	Unripe      bool              `json:"unripe,omitempty"`
 	Reversed    bool              `json:"reversed,omitempty"`
@@ -149,59 +146,7 @@ func (opts *ExportOptions) ExportCount() ([]types.Count, *types.MetaData, error)
 	return queryExport[types.Count](in)
 }
 
-type ExportFlow int
-
-const (
-	NoEF ExportFlow = 0
-	EFIn            = 1 << iota
-	EFOut
-	EFZero
-)
-
-func (v ExportFlow) String() string {
-	switch v {
-	case NoEF:
-		return "none"
-	}
-
-	var m = map[ExportFlow]string{
-		EFIn:   "in",
-		EFOut:  "out",
-		EFZero: "zero",
-	}
-
-	var ret []string
-	for _, val := range []ExportFlow{EFIn, EFOut, EFZero} {
-		if v&val != 0 {
-			ret = append(ret, m[val])
-		}
-	}
-
-	return strings.Join(ret, ",")
-}
-
-func enumFromExportFlow(values []string) (ExportFlow, error) {
-	if len(values) == 0 {
-		return NoEF, fmt.Errorf("no value provided for flow option")
-	}
-
-	var result ExportFlow
-	for _, val := range values {
-		switch val {
-		case "in":
-			result |= EFIn
-		case "out":
-			result |= EFOut
-		case "zero":
-			result |= EFZero
-		default:
-			return NoEF, fmt.Errorf("unknown flow: %s", val)
-		}
-	}
-
-	return result, nil
-}
-
+// No enums
 // EXISTING_CODE
 func SortStatements(statuses []types.Statement, sortSpec SortSpec) error {
 	_ = statuses
