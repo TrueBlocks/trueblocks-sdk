@@ -34,4 +34,5 @@ export type Transfer = {
   sender: address;
   transaction?: Transaction;
   transactionIndex: txnum;
+  withdrawalIn?: int256;
 };

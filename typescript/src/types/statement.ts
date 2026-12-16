@@ -55,4 +55,5 @@ export type Statement = {
   totalOut?: int256;
   transactionHash: hash;
   transactionIndex: txnum;
+  withdrawalIn?: int256;
 };
