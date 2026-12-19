@@ -34,6 +34,7 @@ type blocksOptionsInternal struct {
 	Topic       []string          `json:"topic,omitempty"`
 	Withdrawals bool              `json:"withdrawals,omitempty"`
 	Articulate  bool              `json:"articulate,omitempty"`
+	Strict      bool              `json:"strict,omitempty"`
 	Count       bool              `json:"count,omitempty"`
 	CacheTxs    bool              `json:"cacheTxs,omitempty"`
 	CacheTraces bool              `json:"cacheTraces,omitempty"`
@@ -139,6 +140,7 @@ func (opts *BlocksOptions) toInternal() *blocksOptionsInternal {
 		Emitter:     opts.Emitter,
 		Topic:       opts.Topic,
 		Articulate:  opts.Articulate,
+		Strict:      opts.Strict,
 		CacheTxs:    opts.CacheTxs,
 		CacheTraces: opts.CacheTraces,
 		MaxTraces:   opts.MaxTraces,

@@ -25,6 +25,7 @@ import (
 type transactionsOptionsInternal struct {
 	TransactionIds []string          `json:"transactions,omitempty"`
 	Articulate     bool              `json:"articulate,omitempty"`
+	Strict         bool              `json:"strict,omitempty"`
 	Traces         bool              `json:"traces,omitempty"`
 	Uniq           bool              `json:"uniq,omitempty"`
 	Flow           TransactionsFlow  `json:"flow,omitempty"`
@@ -128,6 +129,7 @@ func (opts *TransactionsOptions) toInternal() *transactionsOptionsInternal {
 	return &transactionsOptionsInternal{
 		TransactionIds: opts.TransactionIds,
 		Articulate:     opts.Articulate,
+		Strict:         opts.Strict,
 		Flow:           opts.Flow,
 		Emitter:        opts.Emitter,
 		Topic:          opts.Topic,

@@ -22,6 +22,7 @@ import (
 type TransactionsOptions struct {
 	TransactionIds []string          `json:"transactions,omitempty"`
 	Articulate     bool              `json:"articulate,omitempty"`
+	Strict         bool              `json:"strict,omitempty"`
 	Flow           TransactionsFlow  `json:"flow,omitempty"`
 	Emitter        []string          `json:"emitter,omitempty"`
 	Topic          []string          `json:"topic,omitempty"`

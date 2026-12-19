@@ -20,6 +20,7 @@ import (
 type ReceiptsOptions struct {
 	TransactionIds []string          `json:"transactions,omitempty"`
 	Articulate     bool              `json:"articulate,omitempty"`
+	Strict         bool              `json:"strict,omitempty"`
 	RenderCtx      *output.RenderCtx `json:"-"`
 	Globals
 }

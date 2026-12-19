@@ -28,6 +28,7 @@ type StateOptions struct {
 	NoZero     bool              `json:"noZero,omitempty"`
 	Calldata   string            `json:"calldata,omitempty"`
 	Articulate bool              `json:"articulate,omitempty"`
+	Strict     bool              `json:"strict,omitempty"`
 	ProxyFor   base.Address      `json:"proxyFor,omitempty"`
 	RenderCtx  *output.RenderCtx `json:"-"`
 	Globals

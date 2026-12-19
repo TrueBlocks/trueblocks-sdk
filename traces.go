@@ -20,6 +20,7 @@ import (
 type TracesOptions struct {
 	TransactionIds []string          `json:"transactions,omitempty"`
 	Articulate     bool              `json:"articulate,omitempty"`
+	Strict         bool              `json:"strict,omitempty"`
 	Filter         string            `json:"filter,omitempty"`
 	MaxTraces      uint64            `json:"maxTraces,omitempty"`
 	RenderCtx      *output.RenderCtx `json:"-"`

@@ -25,6 +25,7 @@ type BlocksOptions struct {
 	Emitter     []string          `json:"emitter,omitempty"`
 	Topic       []string          `json:"topic,omitempty"`
 	Articulate  bool              `json:"articulate,omitempty"`
+	Strict      bool              `json:"strict,omitempty"`
 	CacheTxs    bool              `json:"cacheTxs,omitempty"`
 	CacheTraces bool              `json:"cacheTraces,omitempty"`
 	MaxTraces   uint64            `json:"maxTraces,omitempty"`

@@ -28,6 +28,7 @@ type slurpOptionsInternal struct {
 	Parts       SlurpParts        `json:"parts,omitempty"`
 	Appearances bool              `json:"appearances,omitempty"`
 	Articulate  bool              `json:"articulate,omitempty"`
+	Strict      bool              `json:"strict,omitempty"`
 	Source      SlurpSource       `json:"source,omitempty"`
 	Count       bool              `json:"count,omitempty"`
 	Page        uint64            `json:"page,omitempty"`
@@ -139,6 +140,7 @@ func (opts *SlurpOptions) toInternal() *slurpOptionsInternal {
 		BlockIds:   opts.BlockIds,
 		Parts:      opts.Parts,
 		Articulate: opts.Articulate,
+		Strict:     opts.Strict,
 		Source:     opts.Source,
 		Page:       opts.Page,
 		PageId:     opts.PageId,

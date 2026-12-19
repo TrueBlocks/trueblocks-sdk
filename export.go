@@ -23,6 +23,7 @@ type ExportOptions struct {
 	Topics      []string          `json:"topics,omitempty"`
 	Fourbytes   []string          `json:"fourbytes,omitempty"`
 	Articulate  bool              `json:"articulate,omitempty"`
+	Strict      bool              `json:"strict,omitempty"`
 	CacheTraces bool              `json:"cacheTraces,omitempty"`
 	FirstRecord uint64            `json:"firstRecord,omitempty"`
 	MaxRecords  uint64            `json:"maxRecords,omitempty"`

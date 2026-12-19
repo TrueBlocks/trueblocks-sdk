@@ -26,6 +26,7 @@ type logsOptionsInternal struct {
 	Emitter        []string          `json:"emitter,omitempty"`
 	Topic          []string          `json:"topic,omitempty"`
 	Articulate     bool              `json:"articulate,omitempty"`
+	Strict         bool              `json:"strict,omitempty"`
 	RenderCtx      *output.RenderCtx `json:"-"`
 	Globals
 }
@@ -111,6 +112,7 @@ func (opts *LogsOptions) toInternal() *logsOptionsInternal {
 		Emitter:        opts.Emitter,
 		Topic:          opts.Topic,
 		Articulate:     opts.Articulate,
+		Strict:         opts.Strict,
 		RenderCtx:      opts.RenderCtx,
 		Globals:        opts.Globals,
 	}

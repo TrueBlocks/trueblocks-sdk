@@ -19,6 +19,7 @@ export type Function = {
   name: string;
   outputs: Parameter[];
   signature?: string;
+  source?: string;
   stateMutability?: string;
   type: string;
 };

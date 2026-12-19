@@ -24,6 +24,7 @@ import (
 type receiptsOptionsInternal struct {
 	TransactionIds []string          `json:"transactions,omitempty"`
 	Articulate     bool              `json:"articulate,omitempty"`
+	Strict         bool              `json:"strict,omitempty"`
 	RenderCtx      *output.RenderCtx `json:"-"`
 	Globals
 }
@@ -108,6 +109,7 @@ func (opts *ReceiptsOptions) toInternal() *receiptsOptionsInternal {
 	return &receiptsOptionsInternal{
 		TransactionIds: opts.TransactionIds,
 		Articulate:     opts.Articulate,
+		Strict:         opts.Strict,
 		RenderCtx:      opts.RenderCtx,
 		Globals:        opts.Globals,
 	}

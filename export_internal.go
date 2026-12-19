@@ -39,6 +39,7 @@ type exportOptionsInternal struct {
 	Balances    bool              `json:"balances,omitempty"`
 	Withdrawals bool              `json:"withdrawals,omitempty"`
 	Articulate  bool              `json:"articulate,omitempty"`
+	Strict      bool              `json:"strict,omitempty"`
 	CacheTraces bool              `json:"cacheTraces,omitempty"`
 	Count       bool              `json:"count,omitempty"`
 	FirstRecord uint64            `json:"firstRecord,omitempty"`
@@ -153,6 +154,7 @@ func (opts *ExportOptions) toInternal() *exportOptionsInternal {
 		Topics:      opts.Topics,
 		Fourbytes:   opts.Fourbytes,
 		Articulate:  opts.Articulate,
+		Strict:      opts.Strict,
 		CacheTraces: opts.CacheTraces,
 		FirstRecord: opts.FirstRecord,
 		MaxRecords:  opts.MaxRecords,

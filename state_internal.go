@@ -33,6 +33,7 @@ type stateOptionsInternal struct {
 	Send       bool              `json:"send,omitempty"`
 	Calldata   string            `json:"calldata,omitempty"`
 	Articulate bool              `json:"articulate,omitempty"`
+	Strict     bool              `json:"strict,omitempty"`
 	ProxyFor   base.Address      `json:"proxyFor,omitempty"`
 	RenderCtx  *output.RenderCtx `json:"-"`
 	Globals
@@ -136,6 +137,7 @@ func (opts *StateOptions) toInternal() *stateOptionsInternal {
 		NoZero:     opts.NoZero,
 		Calldata:   opts.Calldata,
 		Articulate: opts.Articulate,
+		Strict:     opts.Strict,
 		ProxyFor:   opts.ProxyFor,
 		RenderCtx:  opts.RenderCtx,
 		Globals:    opts.Globals,

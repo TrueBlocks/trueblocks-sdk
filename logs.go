@@ -22,6 +22,7 @@ type LogsOptions struct {
 	Emitter        []string          `json:"emitter,omitempty"`
 	Topic          []string          `json:"topic,omitempty"`
 	Articulate     bool              `json:"articulate,omitempty"`
+	Strict         bool              `json:"strict,omitempty"`
 	RenderCtx      *output.RenderCtx `json:"-"`
 	Globals
 }

@@ -24,6 +24,7 @@ type SlurpOptions struct {
 	BlockIds   []string          `json:"blocks,omitempty"`
 	Parts      SlurpParts        `json:"parts,omitempty"`
 	Articulate bool              `json:"articulate,omitempty"`
+	Strict     bool              `json:"strict,omitempty"`
 	Source     SlurpSource       `json:"source,omitempty"`
 	Page       uint64            `json:"page,omitempty"`
 	PageId     string            `json:"pageId,omitempty"`
