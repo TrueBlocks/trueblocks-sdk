@@ -14,6 +14,8 @@ export type Function = {
   anonymous?: boolean;
   constant?: boolean;
   encoding: string;
+  extraBytes?: string;
+  extraOutputBytes?: string;
   inputs: Parameter[];
   message?: string;
   name: string;
