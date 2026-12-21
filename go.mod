@@ -4,7 +4,7 @@ module github.com/TrueBlocks/trueblocks-sdk/v6
 go 1.26.12
 
 require (
-	github.com/TrueBlocks/trueblocks-chifra/v6 v6.9.1
+	github.com/TrueBlocks/trueblocks-chifra/v6 v6.9.2
 	gopkg.in/yaml.v3 v3.0.1
 )
 
