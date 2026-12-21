@@ -10,8 +10,8 @@ github.com/RaduBerinde/axisds v0.1.0 h1:YItk/RmU5nvlsv/awo2Fjx97Mfpt4JfgtEVAGPrL
 github.com/RaduBerinde/axisds v0.1.0/go.mod h1:UHGJonU9z4YYGKJxSaC6/TNcLOBptpmM5m2Cksbnw0Y=
 github.com/RaduBerinde/btreemap v0.0.0-20250419174037-3d62b7205d54 h1:bsU8Tzxr/PNz75ayvCnxKZWEYdLMPDkUgticP4a4Bvk=
 github.com/RaduBerinde/btreemap v0.0.0-20250419174037-3d62b7205d54/go.mod h1:0tr7FllbE9gJkHq7CVeeDDFAFKQVy5RnCSSNBOvdqbc=
-github.com/TrueBlocks/trueblocks-chifra/v6 v6.9.0 h1:Rc2zIp8Hjzz15M1N+69zIvvhQFi44fWEOuq3D7G+FIs=
-github.com/TrueBlocks/trueblocks-chifra/v6 v6.9.0/go.mod h1:p69kflN6R/SFefCRhu/Ggd6JgwC6CEexGMKgHHnaX2I=
+github.com/TrueBlocks/trueblocks-chifra/v6 v6.9.1 h1:CYVhdFgv+CrR6DwuIK6bNXFzW1df5FDwIfhG5hHW5QQ=
+github.com/TrueBlocks/trueblocks-chifra/v6 v6.9.1/go.mod h1:lQDBVmiZ+0Xmdbdx6ApylLqKBvrQw6nOjPD6lhYTd5o=
 github.com/VictoriaMetrics/fastcache v1.13.0 h1:AW4mheMR5Vd9FkAPUv+NH6Nhw+fmbTMGMsNAoA/+4G0=
 github.com/VictoriaMetrics/fastcache v1.13.0/go.mod h1:hHXhl4DA2fTL2HTZDJFXWgW0LNjo6B+4aj2Wmng3TjU=
 github.com/alecthomas/assert/v2 v2.11.0 h1:2Q9r3ki8+JYXvGsDyBXwH3LcJ+WK5D0gc5E8vS6K3D0=
