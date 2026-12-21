@@ -22,6 +22,7 @@ export function getAbis(
     find?: string[];
     hint?: string[];
     encode?: string;
+    clean?: boolean;
     fmt?: string;
     chain: string;
     noHeader?: boolean;

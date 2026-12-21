@@ -24,6 +24,7 @@ type AbisOptions struct {
 	Known     bool              `json:"known,omitempty"`
 	ProxyFor  base.Address      `json:"proxyFor,omitempty"`
 	Hint      []string          `json:"hint,omitempty"`
+	Clean     bool              `json:"clean,omitempty"`
 	RenderCtx *output.RenderCtx `json:"-"`
 	Globals
 }

@@ -32,6 +32,7 @@ type abisOptionsInternal struct {
 	Find      []string          `json:"find,omitempty"`
 	Hint      []string          `json:"hint,omitempty"`
 	Encode    string            `json:"encode,omitempty"`
+	Clean     bool              `json:"clean,omitempty"`
 	RenderCtx *output.RenderCtx `json:"-"`
 	Globals
 }
@@ -122,6 +123,7 @@ func (opts *AbisOptions) toInternal() *abisOptionsInternal {
 		Known:     opts.Known,
 		ProxyFor:  opts.ProxyFor,
 		Hint:      opts.Hint,
+		Clean:     opts.Clean,
 		RenderCtx: opts.RenderCtx,
 		Globals:   opts.Globals,
 	}

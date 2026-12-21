@@ -20,6 +20,7 @@ abisOpts = {
     "find": {"hotkey": "-f", "type": "flag"},
     "hint": {"hotkey": "-n", "type": "flag"},
     "encode": {"hotkey": "-e", "type": "flag"},
+    "clean": {"hotkey": "", "type": "switch"},
     "chain": {"hotkey": "", "type": "flag"},
     "noHeader": {"hotkey": "", "type": "switch"},
     "cache": {"hotkey": "-o", "type": "switch"},
