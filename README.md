@@ -44,9 +44,6 @@ Thanks to the following people who have contributed to this project:
 - [@tjayrush](https://github.com/tjayrush)
 - [@dszlachta](https://github.com/dszlachta)
 
-## Deprecated SDKs
+## Python and TypeScript SDKs
 
-In the past, we've supported two other SDKs, however, for the time being, they are deprecated. We intend to update them in the future.
-
-- [Typescript](./typescript/README.md)
-- [Python](./python/README.md)
+The Python and TypeScript SDKs were removed after v6.9.0. They are still in that release.
