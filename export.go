@@ -28,6 +28,7 @@ type ExportOptions struct {
 	FirstRecord uint64            `json:"firstRecord,omitempty"`
 	MaxRecords  uint64            `json:"maxRecords,omitempty"`
 	MaxTraces   uint64            `json:"maxTraces,omitempty"`
+	AllLogs     bool              `json:"allLogs,omitempty"`
 	Emitter     []string          `json:"emitter,omitempty"`
 	Topic       []string          `json:"topic,omitempty"`
 	Nfts        bool              `json:"nfts,omitempty"`
