@@ -33,7 +33,6 @@ type transactionsOptionsInternal struct {
 	Emitter        []string          `json:"emitter,omitempty"`
 	Topic          []string          `json:"topic,omitempty"`
 	CacheTraces    bool              `json:"cacheTraces,omitempty"`
-	MaxTraces      uint64            `json:"maxTraces,omitempty"`
 	RenderCtx      *output.RenderCtx `json:"-"`
 	Globals
 }
@@ -134,7 +133,6 @@ func (opts *TransactionsOptions) toInternal() *transactionsOptionsInternal {
 		Emitter:        opts.Emitter,
 		Topic:          opts.Topic,
 		CacheTraces:    opts.CacheTraces,
-		MaxTraces:      opts.MaxTraces,
 		RenderCtx:      opts.RenderCtx,
 		Globals:        opts.Globals,
 	}

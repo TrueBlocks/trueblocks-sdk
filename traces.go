@@ -22,7 +22,6 @@ type TracesOptions struct {
 	Articulate     bool              `json:"articulate,omitempty"`
 	Strict         bool              `json:"strict,omitempty"`
 	Filter         string            `json:"filter,omitempty"`
-	MaxTraces      uint64            `json:"maxTraces,omitempty"`
 	RenderCtx      *output.RenderCtx `json:"-"`
 	Globals
 }

@@ -44,7 +44,6 @@ type exportOptionsInternal struct {
 	Count       bool              `json:"count,omitempty"`
 	FirstRecord uint64            `json:"firstRecord,omitempty"`
 	MaxRecords  uint64            `json:"maxRecords,omitempty"`
-	MaxTraces   uint64            `json:"maxTraces,omitempty"`
 	AllLogs     bool              `json:"allLogs,omitempty"`
 	Emitter     []string          `json:"emitter,omitempty"`
 	Topic       []string          `json:"topic,omitempty"`
@@ -159,7 +158,6 @@ func (opts *ExportOptions) toInternal() *exportOptionsInternal {
 		CacheTraces: opts.CacheTraces,
 		FirstRecord: opts.FirstRecord,
 		MaxRecords:  opts.MaxRecords,
-		MaxTraces:   opts.MaxTraces,
 		AllLogs:     opts.AllLogs,
 		Emitter:     opts.Emitter,
 		Topic:       opts.Topic,

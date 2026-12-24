@@ -38,7 +38,6 @@ type blocksOptionsInternal struct {
 	Count       bool              `json:"count,omitempty"`
 	CacheTxs    bool              `json:"cacheTxs,omitempty"`
 	CacheTraces bool              `json:"cacheTraces,omitempty"`
-	MaxTraces   uint64            `json:"maxTraces,omitempty"`
 	RenderCtx   *output.RenderCtx `json:"-"`
 	Globals
 }
@@ -143,7 +142,6 @@ func (opts *BlocksOptions) toInternal() *blocksOptionsInternal {
 		Strict:      opts.Strict,
 		CacheTxs:    opts.CacheTxs,
 		CacheTraces: opts.CacheTraces,
-		MaxTraces:   opts.MaxTraces,
 		RenderCtx:   opts.RenderCtx,
 		Globals:     opts.Globals,
 	}

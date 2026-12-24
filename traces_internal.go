@@ -27,7 +27,6 @@ type tracesOptionsInternal struct {
 	Strict         bool              `json:"strict,omitempty"`
 	Filter         string            `json:"filter,omitempty"`
 	Count          bool              `json:"count,omitempty"`
-	MaxTraces      uint64            `json:"maxTraces,omitempty"`
 	RenderCtx      *output.RenderCtx `json:"-"`
 	Globals
 }
@@ -116,7 +115,6 @@ func (opts *TracesOptions) toInternal() *tracesOptionsInternal {
 		Articulate:     opts.Articulate,
 		Strict:         opts.Strict,
 		Filter:         opts.Filter,
-		MaxTraces:      opts.MaxTraces,
 		RenderCtx:      opts.RenderCtx,
 		Globals:        opts.Globals,
 	}

@@ -28,7 +28,6 @@ type BlocksOptions struct {
 	Strict      bool              `json:"strict,omitempty"`
 	CacheTxs    bool              `json:"cacheTxs,omitempty"`
 	CacheTraces bool              `json:"cacheTraces,omitempty"`
-	MaxTraces   uint64            `json:"maxTraces,omitempty"`
 	RenderCtx   *output.RenderCtx `json:"-"`
 	Globals
 }
